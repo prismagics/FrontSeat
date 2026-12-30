@@ -1,5 +1,5 @@
 // Add your deployed backend endpoint here when you connect email/database storage.
-const RESERVATION_ENDPOINT = '';
+const RESERVATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwJ0lh7pSbiHtE_hsHOllRBRkZ375inOgUXlnguLy91BwMJLkPYek5Wp4Ufk7SefqBn2g/exec';
 const STORAGE_KEY = 'frontseat-reservations-v2';
 
 const form = document.querySelector('#reservation-form');
