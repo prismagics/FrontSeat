@@ -56,16 +56,19 @@ form.addEventListener('submit', async event => {
   if (toMinutes(reservation.start) >= toMinutes(reservation.end)) { validation.textContent = 'End time must be later than start time.'; return; }
   if (getReservations().some(existing => overlaps(reservation, existing))) { validation.textContent = 'That window is already reserved. Choose another time.'; return; }
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...getReservations(), { ...reservation, createdAt: Date.now() }]));
-  message.textContent = RESERVATION_ENDPOINT ? 'Saving reservation…' : '';
-
   if (RESERVATION_ENDPOINT) {
+    message.textContent = 'Saving reservation…';
     try {
       const response = await fetch(RESERVATION_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: new URLSearchParams(reservation) });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Reservation failed');
-    } catch { message.textContent = 'The reservation was saved, but the notification could not be sent.'; }
+    } catch (error) {
+      message.textContent = error.message === 'Reservation failed' ? 'That reservation could not be saved.' : 'The reservation could not be saved. Try again.';
+      return;
+    }
   }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...getReservations(), { ...reservation, createdAt: Date.now() }]));
 
   form.hidden = true;
   confirmation.hidden = false;
