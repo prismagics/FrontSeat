@@ -59,7 +59,7 @@ form.addEventListener('submit', async event => {
   if (RESERVATION_ENDPOINT) {
     message.textContent = 'Saving reservation…';
     try {
-      const response = await fetch(RESERVATION_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: new URLSearchParams(reservation) });
+      const response = await fetch(`${RESERVATION_ENDPOINT}?${new URLSearchParams(reservation)}`, { method: 'GET' });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Reservation failed');
     } catch (error) {
