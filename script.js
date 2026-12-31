@@ -51,8 +51,9 @@ form.addEventListener('submit', async event => {
 
   if (reservation.date < dateInput.min) { validation.textContent = 'Choose today or a future date.'; return; }
   const now = new Date();
-  const todayTime = now.getHours() * 60 + now.getMinutes();
-  if (reservation.date === dateInput.min && toMinutes(reservation.start) <= todayTime) { validation.textContent = 'That start time has already passed. Choose a later time.'; return; }
+  const currentMinute = now.getHours() * 60 + now.getMinutes() + (now.getSeconds() > 0 ? 1 : 0);
+  const minimumStart = currentMinute + 7;
+  if (reservation.date === dateInput.min && toMinutes(reservation.start) < minimumStart) { validation.textContent = 'Reservations must be made at least 7 minutes in advance.'; return; }
   if (toMinutes(reservation.start) >= toMinutes(reservation.end)) { validation.textContent = 'End time must be later than start time.'; return; }
   if (getReservations().some(existing => overlaps(reservation, existing))) { validation.textContent = 'That window is already reserved. Choose another time.'; return; }
 
