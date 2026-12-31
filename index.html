@@ -19,7 +19,7 @@
 
         <form id="reservation-form" class="form">
           <div class="field"><label for="departure-date">Departure date</label><input id="departure-date" name="date" type="date" required /></div>
-          <div class="field"><label>Departure window</label><div class="time-fields"><div><label class="sub-label" for="start-time">Starts</label><input id="start-time" name="start" type="time" required aria-label="Window starts" /></div><div class="dash">—</div><div><label class="sub-label" for="end-time">Ends</label><input id="end-time" name="end" type="time" required aria-label="Window ends" /></div></div></div>
+          <div class="field"><label>Departure window</label><div class="time-fields"><div><label class="sub-label" for="start-time">Starts</label><input id="start-time" name="start" type="time" required aria-label="Window starts" /></div><div class="dash">—</div><div><label class="sub-label" for="end-time">Ends</label><input id="end-time" name="end" type="time" required aria-label="Window ends" /></div></div><p class="booking-rule">Book at least 7 minutes before departure.</p></div>
           <p class="validation" id="validation" role="alert"></p>
           <button type="submit">Reserve front seat <span>↗</span></button>
           <p class="form-message" id="form-message" role="status"></p>
